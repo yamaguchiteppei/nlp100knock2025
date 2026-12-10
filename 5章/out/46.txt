@@ -1,48 +1,3 @@
-import google.generativeai as genai
-import os
-from dotenv import load_dotenv
-
-# 環境変数からAPIキーを読み込む
-load_dotenv()
-api_key = os.getenv("GOOGLE_API_KEY")
-
-# APIキーを設定
-genai.configure(api_key=api_key)
-
-# モデルの設定
-model = genai.GenerativeModel("gemini-2.5-flash")
-
-# プロンプトの作成
-prompt = """
-以下の条件で川柳を10個作成してください：
-
-1. お題：「春の訪れ」
-2. 川柳の形式：
-   - 5音、7音、5音の17音
-   - 季語を含める
-   - 現代的な表現やユーモアを交える
-3. 各川柳の後に簡単な解説を付ける
-
-出力形式：
-1. [川柳]
-   解説：[解説文]
-
-2. [川柳]
-   解説：[解説文]
-
-（以下10個分続く）
-"""
-
-# APIリクエストの送信
-response = model.generate_content(prompt)
-
-# 結果の表示
-print(response.text)
-
-
-
-
-"""
 実行結果
 「春の訪れ」をテーマに、現代的な表現とユーモアを交えた川柳を10個作成しました。
 
@@ -75,4 +30,3 @@ print(response.text)
 
 10. 春服へ フリマでゲット キャッシュレス
     解説：新しい季節にぴったりの春服（季語「春服」は広義の季語、春の衣替えを意味する）を、フリマアプリで手に入れ、キャッシュレスで決済するという、現代の消費行動を描写。経済的でスマートな春の準備をユーモラスに詠みました。
-"""

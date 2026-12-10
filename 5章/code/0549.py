@@ -38,8 +38,3 @@ print("\nGeminiのトークンカウント機能を使用:")
 # トークン数を計測
 token_count = model.count_tokens(text)
 print(f"トークン数: {token_count}")
-
-"""実行結果
-Geminiのトークンカウント機能を使用:
-トークン数: total_tokens: 271
-"""

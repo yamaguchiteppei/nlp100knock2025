@@ -175,12 +175,3 @@ if __name__ == "__main__":
     num_questions = None  # Noneを指定すると全問題を評価
 
     evaluate_model(subject, num_questions)
-    
-#Gemini 無料枠（Free Tier）は 1分間に10回までしか API を叩けないため、実行結果が不適切になった
-"""実行結果
-進捗: 150/150 (正解率: 21.3%)
-
-評価結果:
-正解数: 32/150
-正解率: 21.3%
-"""
