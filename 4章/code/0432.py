@@ -1,4 +1,4 @@
-import spacy
+import spacy 
 
 text = """
 メロスは激怒した。
@@ -13,25 +13,7 @@ nlp = spacy.load('ja_ginza')
 doc = nlp(text)
 
 for sent in doc.sents:
-    for word in sent:
-        if word.pos_ =="VERB":
-            print(word)
-            
-
-"""実行結果
-激怒
-邪智
-除か
-なら
-決意
-わから
-ある
-吹き
-遊ん
-暮し
-来
-対し
-あっ
-"""
-
-
+    tokens = list(sent)
+    for i in range(len(tokens)-1):
+        if tokens[i].pos_ == "NOUN" and tokens[i+1].text == "の" and tokens[i+2].pos_ == "NOUN":
+            print(f"{tokens[i].text}の{tokens[i+2].text}")
